@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABORES DO SERTÃO - Pizzaria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+  body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+        }
+        /* HEADER */
+        .header {
+            background-color: #b55616;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 2px;
+        }
+
+        /* LOGO */
+        .logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 10px auto;
+            display: block;
+            border: 3px solid #b54306a7;
+        }
+
+        /* MENU */
+        .menu-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .menu-item h5 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        /* NAV */
+        .nav-link {
+            font-family: 'Bebas Neue', sans-serif;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-link:hover {
+            color: #fff563;
+        }
+        .btn-add:hover {
+            background-color: #bc2200;
+        }
+/* BOTÃO ADD */
+        .btn-add {
+            background-color: #981900;
+            color: white;
+        }
+
+        /* CARRINHO */
+        .cart-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #c12300;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .cart-btn:hover {
+            background-color: #a04d00;
+        }
+
+        /* MODAL */
+        .modal-body {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .total {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #a04d00;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        /* SEÇÕES */
+        section {
+            padding: 40px 0;
+        }
+
+        .float-whatsapp {
+            position: fixed;
+            bottom: 95px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .float-instagram {
+            position: fixed;
+            bottom: 160px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+            color: white;
+            border-radius: 50%;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .borda-option {
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+<div class="modal fade" id="welcomeModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Bem-vindo 🍕</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Seja bem-vindo ao site da <strong>Pizzaria Sabores do Sertão</strong> 🍕<br><br>
+          Ao fazer suas escolhas e adicionar ao carrinho,
+          acompanhe seu pedido pelo <strong>WhatsApp</strong>.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" data-bs-dismiss="modal">
+          Começar pedido
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="https://www.instagram.com/diskpizzassaboresdosertao"
+   class="float-instagram"
+   target="_blank"
+   aria-label="Instagram">
+    <i class="fab fa-instagram"></i>
+</a>
+
+<a href="https://wa.me/558596387113" class="float-whatsapp" target="_blank" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<body>
+    <div class="header">
+        <h1>SABORES DO SERTÃO</h1>
+        <img src="logo.jpeg" alt="Logo SABORES DO SERTÃO" class="logo"> <!-- Substitua por URL da logo real -->
+        <p>Atendemos online e fazemos delivery</p>
+        <p>Horário de Atendimento: Segunda - Domingo, 18:00 às 22:30</p>
+        <nav class="navbar navbar-expand-lg navbar-dark justify-content-center">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#pizzas" onclick="scrollToSection('pizzas')">Pizzas</a></li>
+                <li class="nav-item"><a class="nav-link" href="#pizzas-premium" onclick="scrollToSection('pizzas-premium')">Pizzas Premium</a></li>
+                <li class="nav-item"><a class="nav-link" href="#pizzas-doces" onclick="scrollToSection('pizzas-doces')">Pizzas Doces</a></li>
+               <li class="nav-item"><a class="nav-link" href="#bordas-vulcao" onclick="scrollToSection('bordas-vulcao')">Bordas Vulcão</a></li>
+               <li class="nav-item"><a class="nav-link" href="#salva-bordas" onclick="scrollToSection('salva-bordas')">Salva Bordas</a></li>
+               <li class="nav-item"><a class="nav-link" href="#bebidas" onclick="scrollToSection('bebidas')">Bebidas</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="container">
+        <section id="pizzas">
+            <h2>Pizzas</h2>
+           <div class="menu-item">
+    <h5>Pizza Americana</h5>
+    <p>Mussarela, calabresa em rodelas, pimentão, ovo, cebola, milho, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+<select id="tamanho-americana" class="form-select"
+    onchange="atualizarPrecoBorda('tamanho-americana','borda-americana','preco-borda-americana')">
+    <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+    <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+    <option value="G" data-price="43">Grande (G) – R$ 43,00</option>
+</select>
+
+<label class="mt-2">Borda:</label>
+<select id="borda-americana" class="form-select"
+    onchange="atualizarPrecoBorda('tamanho-americana','borda-americana','preco-borda-americana')">
+    <option value="Sem borda">Sem borda</option>
+    <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+    <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+    <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+</select>
+
+<small id="preco-borda-americana" class="text-muted d-block mt-1">
+    Borda: R$ 0,00
+</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-americana" type="checkbox"
+    value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-americana" type="checkbox"
+    value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-americana" type="checkbox"
+    value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-americana" type="checkbox"
+    value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-americana" type="checkbox"
+    value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-americana" type="checkbox"
+    value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-americana" type="checkbox"
+    value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+ <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Americana','tamanho-americana','borda-americana', 'adicional-americana')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+
+<div class="menu-item">
+    <h5>Pizza Romana</h5>
+    <p>Calabresa, cebola, catupiry, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-romana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-romana','borda-romana','preco-borda-romana')">
+        <option value="P" data-price="27">Pequena (P) – R$ 27,00</option>
+        <option value="M" data-price="30">Média (M) – R$ 30,00</option>
+        <option value="G" data-price="38">Grande (G) – R$ 38,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-romana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-romana','borda-romana','preco-borda-romana')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-romana" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-romana" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-romana" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-romana" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-romana" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-romana" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-romana" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-romana" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Romana','tamanho-romana','borda-romana', 'adicional-romana')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Calábria</h5>
+    <p>Calabresa, mussarela, bacon, catupiry, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-calabria" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-calabria','borda-calabria','preco-borda-calabria')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="43">Grande (G) – R$ 43,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-calabria" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-calabria','borda-calabria','preco-borda-calabria')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-calabria" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+   <label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-calabria" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-calabria" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-calabria" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-calabria" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-calabria" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-calabria" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-calabria" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Calábria','tamanho-calabria','borda-calabria','adicional-calabria')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Cagliari</h5>
+    <p>Calabresa, cebola, alho, pimentão, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-cagliari" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-cagliari','borda-cagliari','preco-borda-cagliari')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="40">Grande (G) – R$ 40,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-cagliari" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-cagliari','borda-cagliari','preco-borda-cagliari')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-cagliari" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-cagliari" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-cagliari" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-cagliari" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-cagliari" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-cagliari" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-cagliari" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-cagliari" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+<button class="btn btn-add mt-2"
+onclick="addPizzaToCart(
+  'Pizza Cagliari',
+  'tamanho-cagliari',
+  'borda-cagliari',
+  'adicional-cagliari'
+)">
+Adicionar ao Pedido
+</button>
+
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Palmito</h5>
+    <p>Palmito, mussarela, molho de tomate artesanal, catupiry, tomate e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-palmito" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-palmito','borda-palmito','preco-borda-palmito')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="42">Grande (G) – R$ 42,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-palmito" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-palmito','borda-palmito','preco-borda-palmito')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-palmito" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-palmito" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-palmito" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-palmito" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-palmito" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-palmito" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-palmito" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-palmito" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Palmito','tamanho-palmito','borda-palmito','adicional-palmito)">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Siciliana</h5>
+    <p>Palmito, mussarela, bacon, pimentão, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-siciliana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-siciliana','borda-siciliana','preco-borda-siciliana')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="43">Grande (G) – R$ 43,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-siciliana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-siciliana','borda-siciliana','preco-borda-siciliana')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-siciliana" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-siciliana" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-siciliana" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-siciliana" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-siciliana" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-siciliana" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-siciliana" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-siciliana" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Siciliana','tamanho-siciliana','borda-siciliana','adicional-Siciliana)">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Fiorentina</h5>
+    <p>Frango, mussarela, calabresa fatiada, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-fiorentina" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-fiorentina','borda-fiorentina','preco-borda-fiorentina')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="41">Grande (G) – R$ 41,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-fiorentina" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-fiorentina','borda-fiorentina','preco-borda-fiorentina')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-fiorentina" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-fiorentina" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-fiorentina" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-fiorentina" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-fiorentina" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-fiorentina" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-fiorentina" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-fiorentina" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+   <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Fiorentina','tamanho-Fiorentina','borda-Fiorentina','adicional-fiorentina>')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+  <h5>Pizza Dog Completo</h5>
+  <p>
+    Mussarella, salsicha, milho, ervilha, batata palha, tomate,
+    maionese especial e orégano.
+  </p>
+
+  <label>Tamanho:</label>
+  <select id="tamanho-dog-completo" class="form-select"
+    onchange="atualizarPrecoBorda('tamanho-dog-completo','borda-dog-completo','preco-borda-dog-completo')">
+    <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+    <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+    <option value="G" data-price="43">Grande (G) – R$ 43,00</option>
+  </select>
+
+  <label class="mt-2">Borda:</label>
+  <select id="borda-dog-completo" class="form-select"
+    onchange="atualizarPrecoBorda('tamanho-dog-completo','borda-dog-completo','preco-borda-dog-completo')">
+    <option value="Sem borda">Sem borda</option>
+    <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+    <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+    <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+  </select>
+
+  <small id="preco-borda-dog-completo" class="text-muted d-block mt-1">
+    Borda: R$ 0,00
+  </small>
+
+  <label class="mt-2">Adicionais:</label>
+
+  <div class="form-check">
+    <input class="form-check-input adicional-dog-completo" type="checkbox" value="Ovo" data-price="3">
+    <label class="form-check-label">Ovo (+R$ 3,00)</label>
+  </div>
+
+  <div class="form-check">
+    <input class="form-check-input adicional-dog-completo" type="checkbox" value="Milho" data-price="3">
+    <label class="form-check-label">Milho (+R$ 3,00)</label>
+  </div>
+
+  <div class="form-check">
+    <input class="form-check-input adicional-dog-completo" type="checkbox" value="Tomate" data-price="3">
+    <label class="form-check-label">Tomate (+R$ 3,00)</label>
+  </div>
+
+  <div class="form-check">
+    <input class="form-check-input adicional-dog-completo" type="checkbox" value="Pimentão" data-price="3">
+    <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+  </div>
+
+  <div class="form-check">
+    <input class="form-check-input adicional-dog-completo" type="checkbox" value="Maionese Especial" data-price="3">
+    <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+  </div>
+
+  <div class="form-check">
+    <input class="form-check-input adicional-dog-completo" type="checkbox" value="Catupiry" data-price="4">
+    <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+  </div>
+
+  <div class="form-check">
+    <input class="form-check-input adicional-dog-completo" type="checkbox" value="Cheddar" data-price="4">
+    <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+  </div>
+
+  <button class="btn btn-add mt-3"
+    onclick="addPizzaToCart(
+      'Pizza Dog Completo',
+      'tamanho-dog-completo',
+      'borda-dog-completo',
+      'adicional-dog-completo'
+    )">
+    Adicionar ao Pedido
+  </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Latina</h5>
+    <p>Mussarela, milho, ervilha, catupiry, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-latina" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-latina','borda-latina','preco-borda-latina')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="40">Grande (G) – R$ 40,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-latina" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-latina','borda-latina','preco-borda-latina')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-latina" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-latina" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-latina" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-latina" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-latina" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-latina" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-latina" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-latina" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Latina','tamanho-latina','borda-latina'.'adicional-latina')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Baiana</h5>
+    <p>Mussarela, calabresa moída, ovo, pimenta, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-baiana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-baiana','borda-baiana','preco-borda-baiana')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="40">Grande (G) – R$ 40,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-baiana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-baiana','borda-baiana','preco-borda-baiana')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-baiana" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-baiana" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-baiana" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-baiana" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-baiana" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-baiana" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-baiana" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-baiana" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Baiana','tamanho-baiana','borda-baiana','adicional-baiana')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Nordestina</h5>
+    <p>Frango, presunto, catupiry, mussarela, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-nordestina" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-nordestina','borda-nordestina','preco-borda-nordestina')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="43">Grande (G) – R$ 43,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-nordestina" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-nordestina','borda-nordestina','preco-borda-nordestina')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-nordestina" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-nordestina" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-nordestina" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-nordestina" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-nordestina" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-nordestina" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-nordestina" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-nordestina" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Nordestina','tamanho-nordestina','borda-nordestina','adicional-nordestina')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Imperial</h5>
+    <p>Mussarela, frango, manjericão, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-imperial" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-imperial','borda-imperial','preco-borda-imperial')">
+        <option value="P" data-price="27">Pequena (P) – R$ 27,00</option>
+        <option value="M" data-price="32">Média (M) – R$ 32,00</option>
+        <option value="G" data-price="38">Grande (G) – R$ 38,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-imperial" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-imperial','borda-imperial','preco-borda-imperial')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-imperial" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-imperial" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-imperial" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-imperial" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-imperial" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-imperial" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-imperial" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-imperial" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Imperial','tamanho-imperial','borda-imperial','adicional-imperial')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Doritos</h5>
+    <p>Mussarela, cheddar, Doritos, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-doritos" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-doritos','borda-doritos','preco-borda-doritos')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="43">Grande (G) – R$ 43,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-doritos" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-doritos','borda-doritos','preco-borda-doritos')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-doritos" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-doritos" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-doritos" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-doritos" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-doritos" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-doritos" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-doritos" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-doritos" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Doritos','tamanho-doritos','borda-doritos','adicional-doritos')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Pomodoro</h5>
+    <p>Frango, presunto, milho, molho de tomate artesanal, calabresa coberta com tomate e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-pomodoro" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-pomodoro','borda-pomodoro','preco-borda-pomodoro')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="42">Grande (G) – R$ 42,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-pomodoro" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-pomodoro','borda-pomodoro','preco-borda-pomodoro')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-pomodoro" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-pomodoro" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-pomodoro" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-pomodoro" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-pomodoro" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-pomodoro" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-pomodoro" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-pomodoro" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Pomodoro','tamanho-pomodoro','borda-pomodoro','pizza pomodoro')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Sertaneja</h5>
+    <p>Mussarela, carne seca, bacon, molho de tomate artesanal, milho e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-sertaneja" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-sertaneja','borda-sertaneja','preco-borda-sertaneja')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="36">Média (M) – R$ 36,00</option>
+        <option value="G" data-price="46">Grande (G) – R$ 46,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-sertaneja" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-sertaneja','borda-sertaneja','preco-borda-sertaneja')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-sertaneja" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-sertaneja" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-sertaneja" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-sertaneja" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-sertaneja" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-sertaneja" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-sertaneja" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-sertaneja" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Sertaneja','tamanho-sertaneja','borda-sertaneja','adicional-sertaneja')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza 3 Queijos</h5>
+    <p>Mussarela, catupiry, cheddar, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-3queijos" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-3queijos','borda-3queijos','preco-borda-3queijos')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="36">Média (M) – R$ 36,00</option>
+        <option value="G" data-price="46">Grande (G) – R$ 46,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-3queijos" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-3queijos','borda-3queijos','preco-borda-3queijos')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-3queijos" class="text-muted d-block mt-1">
+        Borda: R$ 0,00
+    </small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-3queijos" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-3queijos" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-3queijos" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-3queijos" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-3queijos" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-3queijos" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-3queijos" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza 3 Queijos','tamanho-3queijos','borda-3queijos','adicional-adicional-3queijos')">
+        Adicionar ao Pedido
+    </button>
+</div>
+<div class="menu-item">
+    <h5>Pizza Italiana</h5>
+    <p>Presunto, ovos, milho, ervilha, molho de tomate artesanal, catupiry, mussarela, tomate e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-italiana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-italiana','borda-italiana','preco-borda-italiana')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="41">Grande (G) – R$ 41,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-italiana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-italiana','borda-italiana','preco-borda-italiana')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-italiana" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-italiana" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+<div class="form-check">
+  <input class="form-check-input adicional-italiana" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+<div class="form-check">
+  <input class="form-check-input adicional-italiana" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+<div class="form-check">
+  <input class="form-check-input adicional-italiana" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+<div class="form-check">
+  <input class="form-check-input adicional-italiana" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+<div class="form-check">
+  <input class="form-check-input adicional-italiana" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+<div class="form-check">
+  <input class="form-check-input adicional-italiana" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Italiana','tamanho-italiana','borda-italiana','adicional-italiana')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Burg</h5>
+    <p>Mussarela, hambúrguer, cebola, catupiry, cheddar, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-burg" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-burg','borda-burg','preco-borda-burg')">
+        <option value="P" data-price="31">Pequena (P) – R$ 31,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="45">Grande (G) – R$ 45,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-burg" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-burg','borda-burg','preco-borda-burg')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-burg" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-burguer" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-burguer" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-burguer" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-burguer" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-burguer" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-burguer" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-burguer" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Burg','tamanho-burg','borda-burg','adicional-burguer')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Frango Catupiry</h5>
+    <p>Frango, milho, catupiry, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-frangocatupiry" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-frangocatupiry','borda-frangocatupiry','preco-borda-frangocatupiry')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="40">Grande (G) – R$ 40,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-frangocatupiry" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-frangocatupiry','borda-frangocatupiry','preco-borda-frangocatupiry')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-frangocatupiry" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-frango-catupiry" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-catupiry" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-catupiry" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-catupiry" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-catupiry" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-catupiry" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-catupiry" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Frango Catupiry','tamanho-frangocatupiry','borda-frangocatupiry','adicional-frangocatupiry')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>A Moda da Casa</h5>
+    <p>Frango, milho, cebola, mussarela, bacon, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-modacasa" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-modacasa','borda-modacasa','preco-borda-modacasa')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="41">Grande (G) – R$ 41,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-modacasa" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-modacasa','borda-modacasa','preco-borda-modacasa')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-modacasa" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-moda-casa" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-moda-casa" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-moda-casa" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-moda-casa" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-moda-casa" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-moda-casa" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-moda-casa" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('A Moda da Casa','tamanho-modacasa','borda-modacasa','adicional-modacasa')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Caipira</h5>
+    <p>Frango, ovos, milho, mussarela, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-caipira" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-caipira','borda-caipira','preco-borda-caipira')">
+        <option value="P" data-price="27">Pequena (P) – R$ 27,00</option>
+        <option value="M" data-price="30">Média (M) – R$ 30,00</option>
+        <option value="G" data-price="38">Grande (G) – R$ 38,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-caipira" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-caipira','borda-caipira','preco-borda-caipira')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-caipira" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-caipira" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-caipira" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-caipira" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-caipira" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-caipira" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-caipira" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-caipira" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Caipira','tamanho-caipira','borda-caipira','adicional-caipira')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Frango com Cheddar</h5>
+    <p>Frango, cheddar, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-frangocheddar" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-frangocheddar','borda-frangocheddar','preco-borda-frangocheddar')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="41">Grande (G) – R$ 41,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-frangocheddar" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-frangocheddar','borda-frangocheddar','preco-borda-frangocheddar')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-frangocheddar" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-frango-cheddar" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-cheddar" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-cheddar" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-cheddar" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-cheddar" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-cheddar" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-frango-cheddar" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Frango com Cheddar','tamanho-frangocheddar','borda-frangocheddar','adicional-frangocheddar')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Carijó</h5>
+    <p>Frango, cebola, palmito, mussarela, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-carijo" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-carijo','borda-carijo','preco-borda-carijo')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="42">Grande (G) – R$ 42,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-carijo" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-carijo','borda-carijo','preco-borda-carijo')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-carijo" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-carijo" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-carijo" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-carijo" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-carijo" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-carijo" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-carijo" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-carijo" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Carijó','tamanho-carijo','borda-carijo','adicional-carijo')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Firenza</h5>
+    <p>Frango, ervilha, molho de tomate artesanal, mussarela, tomate e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-firenza" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-firenza','borda-firenza','preco-borda-firenza')">
+        <option value="P" data-price="27">Pequena (P) – R$ 27,00</option>
+        <option value="M" data-price="31">Média (M) – R$ 31,00</option>
+        <option value="G" data-price="39">Grande (G) – R$ 39,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-firenza" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-firenza','borda-firenza','preco-borda-firenza')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-firenza" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-firenza" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-firenza" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-firenza" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-firenza" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-firenza" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-firenza" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-firenza" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Firenza','tamanho-firenza','borda-firenza','adicional-firenza')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Uiraunense</h5>
+    <p>Frango, atum, mussarela, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-uiraunense" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-uiraunense','borda-uiraunense','preco-borda-uiraunense')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="43">Grande (G) – R$ 43,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-uiraunense" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-uiraunense','borda-uiraunense','preco-borda-uiraunense')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-uiraunense" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-uiraulense" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-uiraulense" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-uiraulense" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-uiraulense" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-uiraulense" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-uiraulense" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-uiraulense" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Uiraunense','tamanho-uiraunense','borda-uiraunense')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Calabresa</h5>
+    <p>Calabresa, cebola, mussarela, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-calabresa2" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-calabresa2','borda-calabresa2','preco-borda-calabresa2')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="41">Grande (G) – R$ 41,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-calabresa2" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-calabresa2','borda-calabresa2','preco-borda-calabresa2')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-calabresa2" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-calabresa" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-calabresa" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-calabresa" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-calabresa" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-calabresa" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-calabresa" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-calabresa" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Calabresa','tamanho-calabresa2','borda-calabresa2','adicional-calabresa')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Valentina</h5>
+    <p>Mussarela, calabresa moída, bacon, pimenta, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-valentina" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-valentina','borda-valentina','preco-borda-valentina')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="41">Grande (G) – R$ 41,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-valentina" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-valentina','borda-valentina','preco-borda-valentina')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-valentina" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-valentina" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-valentina" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-valentina" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-valentina" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-valentina" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-valentina" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-valentina" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Valentina','tamanho-valentina','borda-valentina','adicional-valentina')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Mussarela</h5>
+    <p>Mussarela, tomate, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-mussarela" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-mussarela','borda-mussarela','preco-borda-mussarela')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="41">Grande (G) – R$ 41,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-mussarela" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-mussarela','borda-mussarela','preco-borda-mussarela')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-mussarela" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Mussarela','tamanho-mussarela','borda-mussarela','adicional-mussarella')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Cremona</h5>
+    <p>Mussarela, molho de tomate artesanal, catupiry, tomate e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-cremona" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-cremona','borda-cremona','preco-borda-cremona')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="41">Grande (G) – R$ 41,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-cremona" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-cremona','borda-cremona','preco-borda-cremona')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-cremona" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-cremona" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-cremona" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-cremona" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-cremona" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-cremona" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-cremona" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-cremona" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Cremona','tamanho-cremona','borda-cremona','adicional-cremona')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Marguerita</h5>
+    <p>Mussarela, molho de tomate artesanal, manjericão, tomate e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-marguerita" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-marguerita','borda-marguerita','preco-borda-marguerita')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="41">Grande (G) – R$ 41,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-marguerita" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-marguerita','borda-marguerita','preco-borda-marguerita')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-marguerita" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-marguerita" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-marguerita" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-marguerita" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-marguerita" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-marguerita" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-marguerita" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-marguerita" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Marguerita','tamanho-marguerita','borda-marguerita','adicional-marguerita')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Brasileira</h5>
+    <p>Calabresa, presunto, mussarela, milho, ovo, cebola, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-brasileira" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-brasileira','borda-brasileira','preco-borda-brasileira')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="43">Grande (G) – R$ 43,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-brasileira" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-brasileira','borda-brasileira','preco-borda-brasileira')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-brasileira" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-brasileira" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-brasileira" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-brasileira" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-brasileira" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-brasileira" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-brasileira" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-brasileira" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Brasileira','tamanho-brasileira','borda-brasileira','adicional-brasileira')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Alho</h5>
+    <p>Mussarela, molho de tomate artesanal, alho, tomate e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-alho" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-alho','borda-alho','preco-borda-alho')">
+        <option value="P" data-price="27">Pequena (P) – R$ 27,00</option>
+        <option value="M" data-price="31">Média (M) – R$ 31,00</option>
+        <option value="G" data-price="39">Grande (G) – R$ 39,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-alho" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-alho','borda-alho','preco-borda-alho')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-alho" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-alho" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-alho" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-alho" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-alho" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-alho" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-alho" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-alho" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Alho','tamanho-alho','borda-alho','adicional-alho')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Pescara</h5>
+    <p>Atum, cebola, mussarela, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-pescara" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-pescara','borda-pescara','preco-borda-pescara')">
+        <option value="P" data-price="31">Pequena (P) – R$ 31,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="45">Grande (G) – R$ 45,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-pescara" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-pescara','borda-pescara','preco-borda-pescara')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-pescara" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-pescara" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-pescara" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-pescara" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-pescara" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-pescara" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-pescara" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-pescara" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Pescara','tamanho-pescara','borda-pescara','adicional-pescara')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Portuguesa</h5>
+    <p>Presunto, ovo, milho, mussarela, tomate, cebola, molho de tomate artesanal e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-portuguesa" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-portuguesa','borda-portuguesa','preco-borda-portuguesa')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="40">Grande (G) – R$ 40,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-portuguesa" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-portuguesa','borda-portuguesa','preco-borda-portuguesa')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-portuguesa" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-portuguesa" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-portuguesa" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-portuguesa" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-portuguesa" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-portuguesa" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-portuguesa" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-portuguesa" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Portuguesa','tamanho-portuguesa','borda-portuguesa','adicional-portuguesa')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Mussarela Crocante</h5>
+    <p>Mussarela, batata palha e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-mussacrocante" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-mussacrocante','borda-mussacrocante','preco-borda-mussacrocante')">
+        <option value="P" data-price="29">Pequena (P) – R$ 29,00</option>
+        <option value="M" data-price="33">Média (M) – R$ 33,00</option>
+        <option value="G" data-price="42">Grande (G) – R$ 42,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-mussacrocante" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-mussacrocante','borda-mussacrocante','preco-borda-mussacrocante')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-mussacrocante" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella-crocante" type="checkbox" value="Ovo" data-price="3">
+  <label class="form-check-label">Ovo (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella-crocante" type="checkbox" value="Milho" data-price="3">
+  <label class="form-check-label">Milho (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella-crocante" type="checkbox" value="Tomate" data-price="3">
+  <label class="form-check-label">Tomate (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella-crocante" type="checkbox" value="Pimentão" data-price="3">
+  <label class="form-check-label">Pimentão (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella-crocante" type="checkbox" value="Maionese Especial" data-price="3">
+  <label class="form-check-label">Maionese Especial (+R$ 3,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella-crocante" type="checkbox" value="Catupiry" data-price="4">
+  <label class="form-check-label">Catupiry (+R$ 4,00)</label>
+</div>
+
+<div class="form-check">
+  <input class="form-check-input adicional-mussarella-crocante" type="checkbox" value="Cheddar" data-price="4">
+  <label class="form-check-label">Cheddar (+R$ 4,00)</label>
+</div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Mussarela Crocante','tamanho-mussacrocante','borda-mussacrocante','adicional-mussarellacrocante')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Napolitana</h5>
+    <p>Frango, mussarela, tomate, pimentão, molho de tomate artesanal e calabresa moída.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-napolitana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-napolitana','borda-napolitana','preco-borda-napolitana')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="43">Grande (G) – R$ 43,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-napolitana" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-napolitana','borda-napolitana','preco-borda-napolitana')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+        <option value="Cheddar" data-p="3" data-m="4" data-g="5">Cheddar</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-napolitana" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+<label class="mt-2">Adicionais:</label>
+
+<div class="form-check"><input class="form-check-input adicional-napolitana" type="checkbox" value="Ovo" data-price="3"><label class="form-check-label">Ovo (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-napolitana" type="checkbox" value="Milho" data-price="3"><label class="form-check-label">Milho (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-napolitana" type="checkbox" value="Tomate" data-price="3"><label class="form-check-label">Tomate (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-napolitana" type="checkbox" value="Pimentão" data-price="3"><label class="form-check-label">Pimentão (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-napolitana" type="checkbox" value="Maionese Especial" data-price="3"><label class="form-check-label">Maionese Especial (+R$ 3,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-napolitana" type="checkbox" value="Catupiry" data-price="4"><label class="form-check-label">Catupiry (+R$ 4,00)</label></div>
+<div class="form-check"><input class="form-check-input adicional-napolitana" type="checkbox" value="Cheddar" data-price="4"><label class="form-check-label">Cheddar (+R$ 4,00)</label></div>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Napolitana','tamanho-napolitana','borda-napolitana','adicional-napolitana')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+
+            <!-- Adicione mais itens aqui -->
+        </section>
+
+        <section id="pizzas-premium">
+            <h2>Pizzas Premium</h2>
+            <div class="menu-item">
+    <h5>Beijo Doce</h5>
+    <p>Mussarela, Nutella e morango.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-beijodoce" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-beijodoce','borda-beijodoce','preco-borda-beijodoce')">
+        <option value="P" data-price="35">Pequena (P) – R$ 35,00</option>
+        <option value="M" data-price="47">Média (M) – R$ 47,00</option>
+        <option value="G" data-price="65">Grande (G) – R$ 65,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-beijodoce" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-beijodoce','borda-beijodoce','preco-borda-beijodoce')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-beijodoce" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Beijo Doce','tamanho-beijodoce','borda-beijodoce')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Lombo Canadense</h5>
+    <p>Mussarela, lombo canadense, molho de tomate artesanal, catupiry, tomate cereja, geleia de pimenta (opcional) e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-lombo" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-lombo','borda-lombo','preco-borda-lombo')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="47">Grande (G) – R$ 47,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-lombo" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-lombo','borda-lombo','preco-borda-lombo')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+    </select>
+
+    <small id="preco-borda-lombo" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Lombo Canadense','tamanho-lombo','borda-lombo')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Fricassê</h5>
+    <p>Molho de tomate artesanal, frango cremoso, ervilha, catupiry, requeijão, mussarela, cebolinha verde, batata palha e azeitona.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-fricasse" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-fricasse','borda-fricasse','preco-borda-fricasse')">
+        <option value="P" data-price="35">Pequena (P) – R$ 35,00</option>
+        <option value="M" data-price="45">Média (M) – R$ 45,00</option>
+        <option value="G" data-price="60">Grande (G) – R$ 60,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-fricasse" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-fricasse','borda-fricasse','preco-borda-ericasse')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+    </select>
+
+    <small id="preco-borda-ericasse" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Fricassê','tamanho-fricasse','borda-fricasse')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Sertão Fit</h5>
+    <p>Massa artesanal, molho especial, mussarela, peito de peru defumado, cream cheese, tomate cereja, manjericão fresco e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-sertaofit" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-sertaofit','borda-sertaofit','preco-borda-sertaofit')">
+        <option value="P" data-price="32">Pequena (P) – R$ 32,00</option>
+        <option value="M" data-price="42">Média (M) – R$ 42,00</option>
+        <option value="G" data-price="57">Grande (G) – R$ 57,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-sertaofit" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-sertaofit','borda-sertaofit','preco-borda-sertaofit')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+    </select>
+
+    <small id="preco-borda-sertaofit" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Sertão Fit','tamanho-sertaofit','borda-sertaofit')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Oreo</h5>
+    <p>Mussarela, chocolate ao leite, chocolate branco, biscoito Oreo e chocoball.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-oreo" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-oreo','borda-oreo','preco-borda-oreo')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="45">Média (M) – R$ 45,00</option>
+        <option value="G" data-price="47">Grande (G) – R$ 47,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-oreo" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-oreo','borda-oreo','preco-borda-oreo')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-oreo" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Oreo','tamanho-oreo','borda-oreo')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Maria Bonita</h5>
+    <p>Mussarela, carne de sol, queijo coalho em cubos, molho artesanal, cebola, pimenta biquinho e orégano.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-mariabonita" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-mariabonita','borda-mariabonita','preco-borda-mariabonita')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="36">Média (M) – R$ 36,00</option>
+        <option value="G" data-price="47">Grande (G) – R$ 47,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-mariabonita" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-mariabonita','borda-mariabonita','preco-borda-mariabonita')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+    </select>
+
+    <small id="preco-borda-mariabonita" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Maria Bonita','tamanho-mariabonita','borda-mariabonita')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Kit Kat</h5>
+    <p>Massa especial, chocolate ao leite e Kit Kat.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-kitkat" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-kitkat','borda-kitkat','preco-borda-kitkat')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="36">Média (M) – R$ 36,00</option>
+        <option value="G" data-price="46">Grande (G) – R$ 46,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-kitkat" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-kitkat','borda-kitkat','preco-borda-kitkat')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Chocolate" data-p="5" data-m="6" data-g="7">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-kitkat" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Kit Kat','tamanho-kitkat','borda-kitkat')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<div class="menu-item">
+    <h5>Pizza Camarão <span class="badge bg-danger">Fins de semana</span></h5>
+    <p>Molho artesanal, mussarela, cream cheese, camarão selecionado, alho, cebolinha verde e pimenta biquinho.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-camarao" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-camarao','borda-camarao','preco-borda-camarao')">
+        <option value="P" data-price="35">Pequena (P) – R$ 35,00</option>
+        <option value="M" data-price="47">Média (M) – R$ 47,00</option>
+        <option value="G" data-price="65">Grande (G) – R$ 65,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-camarao" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-camarao','borda-camarao','preco-borda-camarao')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Catupiry" data-p="3" data-m="4" data-g="5">Catupiry</option>
+    </select>
+
+    <small id="preco-borda-camarao" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Camarão','tamanho-camarao','borda-camarao')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+
+            <!-- Adicione mais itens aqui -->
+        </section>
+
+        <section id="pizzas-doces">
+            <h2>Pizzas Doces</h2>
+            <div class="menu-item">
+    <h5>Pizza Dois Amores</h5>
+    <p>Mussarela, chocolate ao leite e chocolate branco.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-doisamores" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-doisamores','borda-doisamores','preco-borda-doisamores')">
+        <option value="P" data-price="30">Pequena (P) – R$ 30,00</option>
+        <option value="M" data-price="35">Média (M) – R$ 35,00</option>
+        <option value="G" data-price="47">Grande (G) – R$ 47,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-doisamores" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-doisamores','borda-doisamores','preco-borda-doisamores')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Chocolate" data-p="4" data-m="6" data-g="8">Chocolate</option>
+        <option value="Chocolate Branco" data-p="4" data-m="6" data-g="8">Chocolate Branco</option>
+    </select>
+
+    <small id="preco-borda-doisamores" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Dois Amores','tamanho-doisamores','borda-doisamores')">
+        Adicionar ao Pedido
+    </button>
+</div>
+<div class="menu-item">
+    <h5>Pizza Chocolate</h5>
+    <p>Mussarela, chocolate e granulado de brigadeiro.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-chocolate" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-chocolate','borda-chocolate','preco-borda-chocolate')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="40">Grande (G) – R$ 40,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-chocolate" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-chocolate','borda-chocolate','preco-borda-chocolate')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Chocolate" data-p="4" data-m="6" data-g="8">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-chocolate" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Pizza Chocolate','tamanho-chocolate','borda-chocolate')">
+        Adicionar ao Pedido
+    </button>
+</div>
+<div class="menu-item">
+    <h5>Delícia Doce</h5>
+    <p>Mussarela, chocolate e banana.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-deliciadoce" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-deliciadoce','borda-deliciadoce','preco-borda-deliciadoce')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="40">Grande (G) – R$ 40,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-deliciadoce" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-deliciadoce','borda-deliciadoce','preco-borda-deliciadoce')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Chocolate" data-p="4" data-m="6" data-g="8">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-deliciadoce" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Delícia Doce','tamanho-deliciadoce','borda-deliciadoce')">
+        Adicionar ao Pedido
+    </button>
+</div>
+<div class="menu-item">
+    <h5>Viúva Negra</h5>
+    <p>Mussarela, chocolate ao leite e cereja.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-viuvanegra" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-viuvanegra','borda-viuvanegra','preco-borda-viuvanegra')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="42">Grande (G) – R$ 42,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-viuvanegra" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-viuvanegra','borda-viuvanegra','preco-borda-viuvanegra')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Chocolate" data-p="4" data-m="6" data-g="8">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-viuvanegra" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Viúva Negra','tamanho-viuvanegra','borda-viuvanegra')">
+        Adicionar ao Pedido
+    </button>
+</div>
+<div class="menu-item">
+    <h5>Sensação</h5>
+    <p>Mussarela, chocolate e Bis.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-sensacao" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-sensacao','borda-sensacao','preco-borda-sensacao')">
+        <option value="P" data-price="28">Pequena (P) – R$ 28,00</option>
+        <option value="M" data-price="34">Média (M) – R$ 34,00</option>
+        <option value="G" data-price="42">Grande (G) – R$ 42,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-sensacao" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-sensacao','borda-sensacao','preco-borda-sensacao')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Chocolate" data-p="4" data-m="6" data-g="8">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-sensacao" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Sensação','tamanho-sensacao','borda-sensacao')">
+        Adicionar ao Pedido
+    </button>
+</div>
+<div class="menu-item">
+    <h5>Matuta</h5>
+    <p>Mussarela, queijo coalho em cubinhos e rapadura.</p>
+
+    <label>Tamanho:</label>
+    <select id="tamanho-matuta" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-matuta','borda-matuta','preco-borda-matuta')">
+        <option value="P" data-price="27">Pequena (P) – R$ 27,00</option>
+        <option value="M" data-price="30">Média (M) – R$ 30,00</option>
+        <option value="G" data-price="39">Grande (G) – R$ 39,00</option>
+    </select>
+
+    <label class="mt-2">Borda:</label>
+    <select id="borda-matuta" class="form-select"
+        onchange="atualizarPrecoBorda('tamanho-matuta','borda-matuta','preco-borda-matuta')">
+        <option value="Sem borda">Sem borda</option>
+        <option value="Chocolate" data-p="4" data-m="6" data-g="8">Chocolate</option>
+    </select>
+
+    <small id="preco-borda-matuta" class="text-muted d-block mt-1">Borda: R$ 0,00</small>
+
+    <button class="btn btn-add mt-2"
+        onclick="addPizzaToCart('Matuta','tamanho-matuta','borda-matuta')">
+        Adicionar ao Pedido
+    </button>
+</div>
+
+<section id="bordas-vulcao">
+  <h2>Bordas Vulcão </h2>
+
+  <!-- Chocolate ao Leite -->
+  <div class="menu-item">
+    <h5>Borda Vulcão – Chocolate ao Leite</h5>
+
+    <label>Tamanho:</label>
+    <select id="vulcao-chocolate" class="form-select">
+      <option data-price="8">Pequena – R$ 8,00</option>
+      <option data-price="12">Média – R$ 12,00</option>
+      <option data-price="15">Grande – R$ 15,00</option>
+    </select>
+
+    <button class="btn btn-add mt-2"
+      onclick="addExtraToCart('Borda Vulcão Chocolate ao Leite','vulcao-chocolate')">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <!-- Chocolate Branco -->
+  <div class="menu-item">
+    <h5>Borda Vulcão – Chocolate Branco</h5>
+
+    <select id="vulcao-chocobranco" class="form-select">
+      <option data-price="8">Pequena – R$ 8,00</option>
+      <option data-price="12">Média – R$ 12,00</option>
+      <option data-price="15">Grande – R$ 15,00</option>
+    </select>
+
+    <button class="btn btn-add mt-2"
+      onclick="addExtraToCart('Borda Vulcão Chocolate Branco','vulcao-chocobranco')">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <!-- Cream Cheese -->
+  <div class="menu-item">
+    <h5>Borda Vulcão – Cream Cheese</h5>
+
+    <select id="vulcao-cream" class="form-select">
+      <option data-price="12">Pequena – R$ 12,00</option>
+      <option data-price="17">Média – R$ 17,00</option>
+      <option data-price="22">Grande – R$ 22,00</option>
+    </select>
+
+    <button class="btn btn-add mt-2"
+      onclick="addExtraToCart('Borda Vulcão Cream Cheese','vulcao-cream')">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <!-- Mussarela -->
+  <div class="menu-item">
+    <h5>Borda Vulcão – Mussarela</h5>
+
+    <select id="vulcao-mussarela" class="form-select">
+      <option data-price="9">Pequena – R$ 9,00</option>
+      <option data-price="13">Média – R$ 13,00</option>
+      <option data-price="16">Grande – R$ 16,00</option>
+    </select>
+
+    <button class="btn btn-add mt-2"
+      onclick="addExtraToCart('Borda Vulcão Mussarela','vulcao-mussarela')">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <!-- Calabresa -->
+  <div class="menu-item">
+    <h5>Borda Vulcão – Calabresa com Mussarela</h5>
+
+    <select id="vulcao-calabresa" class="form-select">
+      <option data-price="10">Pequena – R$ 10,00</option>
+      <option data-price="14">Média – R$ 14,00</option>
+      <option data-price="17">Grande – R$ 17,00</option>
+    </select>
+
+    <button class="btn btn-add mt-2"
+      onclick="addExtraToCart('Borda Vulcão Calabresa com Mussarela','vulcao-calabresa')">
+      Adicionar ao Pedido
+    </button>
+  </div>
+</section>
+
+<section id="salva-bordas">
+  <h2>Salva Bordas </h2>
+
+  <div class="menu-item">
+    <h5>Salva Borda – Chocolate ao Leite</h5>
+    <p>R$ 12,00</p>
+    <button class="btn btn-add"
+      onclick="addFixedExtra('Salva Borda Chocolate ao Leite',12)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <div class="menu-item">
+    <h5>Salva Borda – Chocolate Branco</h5>
+    <p>R$ 12,00</p>
+    <button class="btn btn-add"
+      onclick="addFixedExtra('Salva Borda Chocolate Branco',12)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <div class="menu-item">
+    <h5>Salva Borda – Maionese Artesanal</h5>
+    <p>R$ 12,00</p>
+    <button class="btn btn-add"
+      onclick="addFixedExtra('Salva Borda Maionese Artesanal',12)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+</section>
+
+<section id="bebidas">
+  <h2>Bebidas</h2>
+
+  <!-- LATINHAS -->
+  <h4 class="mt-4">Latas 350ml</h4>
+  <div class="menu-item">
+    <h5>Coca-Cola Lata</h5>
+    <p>350ml</p>
+    <button class="btn btn-add"
+      onclick="addBebidaToCart('Coca-Cola Lata 350ml', 5)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <div class="menu-item">
+    <h5>Guaraná Antarctica Lata</h5>
+    <p>350ml</p>
+    <button class="btn btn-add"
+      onclick="addBebidaToCart('Guaraná Antarctica Lata 350ml', 5)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <!-- 600 ML -->
+  <h4 class="mt-4">600 ml</h4>
+  <div class="menu-item">
+    <h5>Coca-Cola 600ml</h5>
+    <button class="btn btn-add"
+      onclick="addBebidaToCart('Coca-Cola 600ml', 7)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <div class="menu-item">
+    <h5>Guaraná Antarctica 600ml</h5>
+    <button class="btn btn-add"
+      onclick="addBebidaToCart('Guaraná Antarctica 600ml', 7)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <!-- 1 LITRO -->
+  <h4 class="mt-4">1 Litro</h4>
+  <div class="menu-item">
+    <h5>Coca-Cola 1L</h5>
+    <button class="btn btn-add"
+      onclick="addBebidaToCart('Coca-Cola 1L', 9)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <div class="menu-item">
+    <h5>Guaraná Antarctica 1L</h5>
+    <button class="btn btn-add"
+      onclick="addBebidaToCart('Guaraná Antarctica 1L', 9)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <!-- 2 LITROS -->
+  <h4 class="mt-4">2 Litros</h4>
+  <div class="menu-item">
+    <h5>Coca-Cola 2L</h5>
+    <button class="btn btn-add"
+      onclick="addBebidaToCart('Coca-Cola 2L', 13)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+
+  <div class="menu-item">
+    <h5>Guaraná Antarctica 2L</h5>
+    <button class="btn btn-add"
+      onclick="addBebidaToCart('Guaraná Antarctica 2L', 13)">
+      Adicionar ao Pedido
+    </button>
+  </div>
+</section>
+
+    <!-- Botão do Carrinho Flutuante -->
+    <button class="cart-btn" data-bs-toggle="modal" data-bs-target="#cartModal">
+        🛒
+    </button>
+
+    <!-- Modal do Carrinho -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">Seu Pedido</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items"></div>
+                    <div class="total">Total: R$ <span id="total">0.00</span></div>
+                    
+                  <form id="order-form" class="mt-3">
+    <label for="address">Endereço de Entrega:</label>
+    <input type="text" id="address" class="form-control" required>
+
+    <label for="payment" class="mt-2">Forma de Pagamento:</label>
+    <select id="payment" class="form-control" onchange="toggleTroco()" required>
+        <option value="">Selecione</option>
+        <option value="Dinheiro">Dinheiro</option>
+        <option value="Cartão">Cartão</option>
+        <option value="Pix">Pix</option>
+    </select>
+
+    <div id="troco-area" class="mt-2" style="display:none;">
+        <label for="troco">Vai pagar com quanto?</label>
+        <input type="number" id="troco" class="form-control" placeholder="Ex: 100">
+    </div>
+</form>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" onclick="finalizeOrder()">Finalizar Pedido via WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="cartToast" class="toast align-items-center text-bg-success border-0">
+    <div class="d-flex">
+      <div class="toast-body">
+        ✅ Seu pedido foi adicionado ao carrinho
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto"
+        data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+    <footer>
+        <p>&copy; 2023 SABORES DO SERTÃO. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+let cart = [];
+let total = 0;
+
+// =========================
+// ADICIONAR PIZZA AO CARRINHO
+// =========================
+function addPizzaToCart(item, tamanhoId, bordaId, adicionaisClass) {
+  const tamanhoSelect = document.getElementById(tamanhoId);
+  const bordaSelect = document.getElementById(bordaId);
+
+  if (!tamanhoSelect || !bordaSelect) return;
+
+  let price = parseFloat(
+    tamanhoSelect.options[tamanhoSelect.selectedIndex].dataset.price
+  );
+
+  let itemName = `${item} (${tamanhoSelect.value})`;
+
+  // BORDA
+  const bordaOption = bordaSelect.options[bordaSelect.selectedIndex];
+  if (bordaOption.value !== 'Sem borda') {
+    let extra = 0;
+    if (tamanhoSelect.value === 'P') extra = bordaOption.dataset.p || 0;
+    if (tamanhoSelect.value === 'M') extra = bordaOption.dataset.m || 0;
+    if (tamanhoSelect.value === 'G') extra = bordaOption.dataset.g || 0;
+
+    price += parseFloat(extra);
+    itemName += ` | Borda: ${bordaOption.value}`;
+  }
+
+  // ADICIONAIS
+  if (adicionaisClass) {
+    const adicionais = document.querySelectorAll(`.${adicionaisClass}:checked`);
+    if (adicionais.length > 0) {
+      let extras = [];
+      adicionais.forEach(ad => {
+        price += parseFloat(ad.dataset.price);
+        extras.push(ad.value);
+        ad.checked = false;
+      });
+      itemName += ` | Adicionais: ${extras.join(', ')}`;
+    }
+  }
+
+  cart.push({ item: itemName, price });
+  total += price;
+  updateCart();
+  showCartToast();
+}
+
+// =========================
+// BEBIDAS
+// =========================
+function addBebidaToCart(nome, preco) {
+  cart.push({ item: nome, price: preco });
+  total += preco;
+  updateCart();
+  showCartToast();
+}
+
+// =========================
+// REMOVER ITEM
+// =========================
+function removeFromCart(index) {
+  if (cart[index]) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+  }
+}
+
+// =========================
+// ATUALIZAR CARRINHO
+// =========================
+function updateCart() {
+  const cartItems = document.getElementById('cart-items');
+  cartItems.innerHTML = '';
+
+  cart.forEach((item, index) => {
+    cartItems.innerHTML += `
+      <div class="cart-item mb-1">
+        ${item.item} - R$ ${item.price.toFixed(2)}
+        <button class="btn btn-sm btn-danger ms-2"
+          onclick="removeFromCart(${index})">
+          Remover
+        </button>
+      </div>`;
+  });
+
+  document.getElementById('total').textContent = total.toFixed(2);
+}
+
+// =========================
+// SCROLL SUAVE
+// =========================
+function scrollToSection(sectionId) {
+  const el = document.getElementById(sectionId);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// =========================
+// TROCO
+// =========================
+function toggleTroco() {
+  const payment = document.getElementById('payment')?.value;
+  const trocoArea = document.getElementById('troco-area');
+
+  if (!trocoArea) return;
+
+  trocoArea.style.display = payment === 'Dinheiro' ? 'block' : 'none';
+  if (payment !== 'Dinheiro') document.getElementById('troco').value = '';
+}
+
+// =========================
+// FINALIZAR PEDIDO (WHATSAPP)
+// =========================
+function finalizeOrder() {
+  const address = document.getElementById('address').value.trim();
+  const payment = document.getElementById('payment').value;
+  const trocoValue = document.getElementById('troco')?.value;
+
+  if (!address || !payment || cart.length === 0) {
+    alert('Preencha todos os campos!');
+    return;
+  }
+
+  let message = 'Olá, gostaria de fazer um pedido:%0A';
+
+  cart.forEach(item => {
+    message += `- ${item.item} (R$ ${item.price.toFixed(2)})%0A`;
+  });
+
+  message += `%0ATotal: R$ ${total.toFixed(2)}`;
+  message += `%0AEndereço: ${address}`;
+  message += `%0APagamento: ${payment}`;
+
+  if (payment === 'Dinheiro') {
+    message += trocoValue
+      ? `%0ATroco para: R$ ${parseFloat(trocoValue).toFixed(2)}`
+      : `%0ATroco: não precisa`;
+  }
+
+  window.open(
+    `https://wa.me/558596387113?text=${message}`,
+    '_blank'
+  );
+}
+
+// =========================
+// PREÇO DA BORDA
+// =========================
+function atualizarPrecoBorda(tamanhoId, bordaId, precoId) {
+  const tamanho = document.getElementById(tamanhoId).value;
+  const bordaOption = document.getElementById(bordaId).selectedOptions[0];
+  const precoSpan = document.getElementById(precoId);
+
+  if (!precoSpan) return;
+
+  if (bordaOption.value === 'Sem borda') {
+    precoSpan.textContent = 'Borda: R$ 0,00';
+    return;
+  }
+
+  let extra =
+    tamanho === 'P' ? bordaOption.dataset.p :
+    tamanho === 'M' ? bordaOption.dataset.m :
+    bordaOption.dataset.g;
+
+  precoSpan.textContent =
+    `Borda ${bordaOption.value}: +R$ ${parseFloat(extra).toFixed(2)}`;
+}
+
+// =========================
+// TOAST
+// =========================
+function showCartToast() {
+  const toastEl = document.getElementById('cartToast');
+  if (!toastEl) return;
+
+  const toast = new bootstrap.Toast(toastEl, { delay: 2000 });
+  toast.show();
+}
+
+// =========================
+// MODAL DE BOAS-VINDAS
+// =========================
+window.onload = function () {
+  const modalEl = document.getElementById('welcomeModal');
+  if (modalEl) {
+    new bootstrap.Modal(modalEl).show();
+  }
+};
+
+// =========================
+// EXTRAS (BORDAS / SALVA)
+// =========================
+function addExtraToCart(nome, selectId) {
+  const select = document.getElementById(selectId);
+  const option = select.options[select.selectedIndex];
+  const price = parseFloat(option.dataset.price);
+
+  cart.push({ item: `${nome} (${option.text})`, price });
+  total += price;
+  updateCart();
+  showCartToast();
+}
+
+function addFixedExtra(nome, price) {
+  cart.push({ item: nome, price });
+  total += price;
+  updateCart();
+  showCartToast();
+}
+</script>
